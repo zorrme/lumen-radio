@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: lumen-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lumen
+      POSTGRES_PASSWORD: lumen
+      POSTGRES_DB: lumen
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - lumen-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lumen -d lumen"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Next.js dev server with hot reload. Source is bind-mounted; node_modules
+  # and .next are kept in the container so host artifacts don't shadow them.
+  web:
+    build:
+      context: .
+      target: dev
+    container_name: lumen-web
+    restart: unless-stopped
+    command: pnpm exec next dev -H 0.0.0.0 -p 3000
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgres://lumen:lumen@postgres:5432/lumen
+      LR_FINGERPRINT_PEPPER: ${LR_FINGERPRINT_PEPPER:-}
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  lumen-pgdata:

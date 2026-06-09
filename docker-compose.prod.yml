@@ -1,0 +1,43 @@
+# Production stack: builds the standalone Next.js image and runs the
+# bundled server (node server.js). Self-contained — run with:
+#
+#   docker compose -f docker-compose.prod.yml up -d --build
+#
+# Override the credentials and secret via the shell environment or a .env
+# file next to this compose file. Do NOT ship the default lumen/lumen
+# password to a real deployment.
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: lumen-postgres-prod
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-lumen}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lumen}
+      POSTGRES_DB: ${POSTGRES_DB:-lumen}
+    volumes:
+      - lumen-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-lumen} -d ${POSTGRES_DB:-lumen}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      target: runner
+    container_name: lumen-web-prod
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://${POSTGRES_USER:-lumen}:${POSTGRES_PASSWORD:-lumen}@postgres:5432/${POSTGRES_DB:-lumen}
+      LR_FINGERPRINT_PEPPER: ${LR_FINGERPRINT_PEPPER:?set LR_FINGERPRINT_PEPPER for production}
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  lumen-pgdata:
