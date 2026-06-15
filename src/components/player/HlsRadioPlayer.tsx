@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { CircleNotch, Pause, Play, SpeakerHigh } from '@phosphor-icons/react';
 import type Hls from 'hls.js';
 import { WaveformCanvas } from './WaveformCanvas';
 
@@ -12,7 +13,7 @@ type Status =
   | 'paused'
   | 'error';
 
-type Codec = 'FLAC' | 'AAC' | '—';
+type Codec = 'FLAC' | 'AAC' | 'standby';
 
 type Props = {
   src: string;
@@ -51,8 +52,8 @@ export function HlsRadioPlayer({
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState<string | null>(null);
   const [volume, setVolume] = useState(0.85);
-  const [bitrate, setBitrate] = useState<string>('—');
-  const [codec, setCodec] = useState<Codec>('—');
+  const [bitrate, setBitrate] = useState<string>('standby');
+  const [codec, setCodec] = useState<Codec>('standby');
 
   // Attach <audio> event listeners once so React state mirrors real playback
   useEffect(() => {
@@ -168,7 +169,7 @@ export function HlsRadioPlayer({
     if (HlsCtor.isSupported()) {
       // continue to the hls.js setup below
     } else if (audio.canPlayType('application/vnd.apple.mpegurl')) {
-      console.log('[player] using native HLS path');
+      // Native HLS (Safari/iOS): hand the URL straight to the element.
       audio.src = src;
       setCodec(browserSupportsFlacInMse() ? 'FLAC' : 'AAC');
       return;
@@ -222,7 +223,7 @@ export function HlsRadioPlayer({
             hls.startLoad();
           } catch {
             setStatus('error');
-            setError('Network error — reconnecting failed.');
+            setError('Network error. Reconnecting failed.');
           }
           break;
         case HlsCtor.ErrorTypes.MEDIA_ERROR:
@@ -230,7 +231,7 @@ export function HlsRadioPlayer({
             hls.recoverMediaError();
           } catch {
             setStatus('error');
-            setError('Media error — could not recover.');
+            setError('Media error. Could not recover.');
           }
           break;
         default:
@@ -290,7 +291,7 @@ export function HlsRadioPlayer({
               : 'Standby';
 
   return (
-    <div className="relative isolate overflow-hidden rounded-3xl border border-[var(--color-line)] bg-[var(--color-bg-elevated)]/80 backdrop-blur-sm">
+    <div className="soft-shadow relative isolate overflow-hidden rounded-3xl border border-[var(--color-line)] bg-[var(--color-bg-elevated)]/80 backdrop-blur-sm">
       <div className="absolute inset-0 hero-glow pointer-events-none" />
       <div className="grain" />
 
@@ -326,16 +327,11 @@ export function HlsRadioPlayer({
             className="group relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)] text-[var(--color-bg)] hover:scale-105 active:scale-95 disabled:cursor-wait disabled:opacity-70"
           >
             {isBusy ? (
-              <span className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-current border-t-transparent" />
+              <CircleNotch size={22} weight="bold" className="animate-spin" />
             ) : isLive ? (
-              <svg width="20" height="20" viewBox="0 0 18 18" fill="currentColor">
-                <rect x="3" y="2" width="4" height="14" rx="1" />
-                <rect x="11" y="2" width="4" height="14" rx="1" />
-              </svg>
+              <Pause size={22} weight="fill" />
             ) : (
-              <svg width="22" height="22" viewBox="0 0 20 20" fill="currentColor">
-                <path d="M5 2.5v15l13-7.5L5 2.5z" />
-              </svg>
+              <Play size={24} weight="fill" className="translate-x-[1px]" />
             )}
           </button>
         </div>
@@ -346,26 +342,11 @@ export function HlsRadioPlayer({
 
         <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-[1fr_auto] sm:items-center">
           <div className="flex items-center gap-3">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 20 20"
-              fill="none"
-              className="text-[var(--color-fg-muted)]"
-            >
-              <path
-                d="M4 8h3l4-3v10l-4-3H4V8z"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M14 7c1.2 1 1.2 5 0 6"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-              />
-            </svg>
+            <SpeakerHigh
+              size={18}
+              weight="bold"
+              className="shrink-0 text-[var(--color-fg-muted)]"
+            />
             <input
               type="range"
               min={0}

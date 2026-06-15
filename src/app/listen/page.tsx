@@ -1,12 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
+// SSR-safe import path for use inside a Server Component.
+import { ArrowLeft } from '@phosphor-icons/react/dist/ssr';
 import { HlsRadioPlayer } from '@/components/player/HlsRadioPlayer';
 import { LiveMetadata } from '@/components/player/LiveMetadata';
+import { StreamUrl } from '@/components/player/StreamUrl';
 import { Nav } from '@/components/sections/Nav';
 import { Footer } from '@/components/sections/Footer';
 
 export const metadata: Metadata = {
-  title: 'Listen live — Lumen',
+  title: 'Listen live · Lumen',
   description:
     'Listen to the Lumen flagship station, streaming continuously in lossless HLS.',
 };
@@ -17,90 +21,89 @@ export default function ListenPage() {
   return (
     <>
       <Nav />
-      <main className="relative isolate min-h-screen pt-32 pb-24 sm:pt-40">
-        <div className="absolute -top-20 right-0 h-[700px] w-[700px] hero-glow pointer-events-none" />
+      <main className="relative isolate min-h-[100dvh] pt-32 pb-24 sm:pt-36">
+        <div className="absolute -top-24 right-0 h-[640px] w-[640px] hero-glow pointer-events-none" />
 
-        <div className="relative mx-auto max-w-[1100px] px-6 sm:px-10 lg:px-16">
+        <div className="relative mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-16">
+          {/* Header */}
           <div className="reveal-eager">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.22em] text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]"
+              className="inline-flex items-center gap-2 text-[13px] text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]"
             >
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path
-                  d="M8.5 3 4.5 7l4 4"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <ArrowLeft size={15} weight="bold" aria-hidden />
               Back to overview
             </Link>
           </div>
 
-          <div className="reveal-eager mt-8" style={{ animationDelay: '0.1s' }}>
-            <div className="text-[11px] uppercase tracking-[0.22em] text-[var(--color-accent-dim)]">
-              Flagship station
-            </div>
-            <h1 className="mt-4 font-display text-[44px] leading-[0.98] tracking-tight sm:text-6xl lg:text-[72px] text-balance">
+          <div className="reveal-eager mt-7" style={{ animationDelay: '0.1s' }}>
+            <h1 className="font-display text-[44px] leading-[0.98] tracking-tight sm:text-6xl lg:text-[68px] text-balance">
               Listen{' '}
               <em className="not-italic text-[var(--color-accent)]">live</em>.
             </h1>
-            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-[var(--color-fg-muted)] text-pretty">
-              An uninterrupted lossless transmission, broadcast over HLS so it
-              reaches every device you own. Tap play, put on your best
-              headphones, and stay a while.
+            <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-[var(--color-fg-muted)] text-pretty">
+              An uninterrupted lossless transmission over HLS, to every device
+              you own. Tap play and stay a while.
             </p>
           </div>
 
-          <div className="reveal-eager mt-14" style={{ animationDelay: '0.2s' }}>
-            <HlsRadioPlayer
-              src={STREAM_URL}
-              station="Lumen One"
-              label="Live · HLS · lossless"
-            />
-          </div>
-
-          <div className="reveal-eager mt-10" style={{ animationDelay: '0.25s' }}>
-            <LiveMetadata />
-          </div>
-
-          <div
-            className="reveal mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-3"
-            style={{ animationDelay: '0.3s' }}
-          >
-            <Tile
-              eyebrow="Transport"
-              title="HLS adaptive"
-              body="Adapts to your network without re-encoding the source PCM."
-            />
-            <Tile
-              eyebrow="Latency"
-              title="~6 seconds"
-              body="Tuned for stability over millisecond chase — this is radio, not a livestream."
-            />
-            <Tile
-              eyebrow="Devices"
-              title="Everything"
-              body="Native HLS on Safari and iOS; hls.js everywhere else."
-            />
-          </div>
-
-          <div
-            className="reveal mt-14 rounded-2xl border border-[var(--color-line)] bg-[var(--color-bg-elevated)]/60 p-7 sm:p-9"
-            style={{ animationDelay: '0.4s' }}
-          >
-            <div className="text-[11px] uppercase tracking-[0.22em] text-[var(--color-accent-dim)]">
-              Stream
+          {/* Live experience (left) + sticky info rail (right) */}
+          <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+            <div
+              className="reveal-eager flex flex-col gap-10 lg:col-span-7"
+              style={{ animationDelay: '0.2s' }}
+            >
+              <HlsRadioPlayer
+                src={STREAM_URL}
+                station="Lumen One"
+                label="Live · lossless HLS"
+              />
+              <LiveMetadata />
             </div>
-            <div className="mt-3 break-all font-mono text-[13px] text-[var(--color-fg-muted)]">
-              {STREAM_URL}
-            </div>
-            <p className="mt-5 text-[13px] text-[var(--color-fg-dim)]">
-              Open it in VLC, ffplay, or any HLS-capable client if you&apos;d
-              rather not use the browser.
-            </p>
+
+            <aside
+              className="reveal-eager lg:col-span-5"
+              style={{ animationDelay: '0.25s' }}
+            >
+              <div className="soft-card overflow-hidden lg:sticky lg:top-28">
+                {/* PLACEHOLDER station cover (picsum, seeded). Replace with real
+                    Lumen One studio/cover photography before launch. */}
+                <div className="relative aspect-[16/10]">
+                  <Image
+                    src="https://picsum.photos/seed/lumen-one-flagship/720/450"
+                    alt="Lumen One studio"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="p-7 sm:p-8">
+                  <h2 className="font-display text-[22px] tracking-tight text-[var(--color-fg)]">
+                  About this stream
+                </h2>
+
+                <dl className="mt-6 divide-y divide-[var(--color-line)]">
+                  <Spec
+                    term="HLS adaptive"
+                    desc="Adapts to your network without re-encoding the source PCM."
+                  />
+                  <Spec
+                    term="~6s latency"
+                    desc="Tuned for stability over millisecond chase. This is radio, not a livestream."
+                  />
+                  <Spec
+                    term="Every device"
+                    desc="Native HLS on Safari and iOS, hls.js everywhere else."
+                  />
+                </dl>
+
+                  <div className="mt-6 border-t border-[var(--color-line)] pt-6">
+                    <StreamUrl url={STREAM_URL} />
+                  </div>
+                </div>
+              </div>
+            </aside>
           </div>
         </div>
       </main>
@@ -109,26 +112,13 @@ export default function ListenPage() {
   );
 }
 
-function Tile({
-  eyebrow,
-  title,
-  body,
-}: {
-  eyebrow: string;
-  title: string;
-  body: string;
-}) {
+function Spec({ term, desc }: { term: string; desc: string }) {
   return (
-    <div className="bg-[var(--color-bg)] p-7">
-      <div className="text-[10px] uppercase tracking-[0.22em] text-[var(--color-accent-dim)]">
-        {eyebrow}
-      </div>
-      <div className="mt-3 font-display text-[22px] tracking-tight text-[var(--color-fg)]">
-        {title}
-      </div>
-      <p className="mt-3 text-[13px] leading-relaxed text-[var(--color-fg-muted)]">
-        {body}
-      </p>
+    <div className="py-4 first:pt-0">
+      <dt className="text-[15px] font-medium text-[var(--color-fg)]">{term}</dt>
+      <dd className="mt-1 text-[13px] leading-relaxed text-[var(--color-fg-muted)]">
+        {desc}
+      </dd>
     </div>
   );
 }

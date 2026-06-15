@@ -1,3 +1,5 @@
+import { Check } from '@phosphor-icons/react/dist/ssr';
+
 export function Pricing() {
   return (
     <section
@@ -7,10 +9,7 @@ export function Pricing() {
       <div className="mx-auto max-w-[1320px] px-6 sm:px-10 lg:px-16">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <div className="text-[11px] uppercase tracking-[0.22em] text-[var(--color-accent-dim)]">
-              Pricing
-            </div>
-            <h2 className="mt-4 font-display text-[40px] leading-[1.02] tracking-tight sm:text-5xl text-balance">
+            <h2 className="font-display text-[40px] leading-[1.02] tracking-tight sm:text-5xl text-balance">
               Two plans.{' '}
               <em className="not-italic text-[var(--color-accent)]">Both</em>{' '}
               ad-free.
@@ -48,7 +47,7 @@ export function Pricing() {
                 'Offline lossless playback',
                 'Founders’ private Discord',
               ]}
-              cta="Request access"
+              cta="Request invite"
               accent
             />
           </div>
@@ -77,10 +76,10 @@ function Plan({
 }) {
   return (
     <div
-      className={`relative flex flex-col overflow-hidden rounded-2xl border p-7 sm:p-8 ${
+      className={`soft-shadow relative flex flex-col overflow-hidden rounded-[22px] border p-7 sm:p-8 ${
         accent
-          ? 'border-[var(--color-accent)]/40 bg-gradient-to-b from-[var(--color-bg-elevated)] to-[var(--color-bg)]'
-          : 'border-[var(--color-line)] bg-[var(--color-bg-elevated)]/60'
+          ? 'border-[var(--color-accent)]/45 bg-[var(--color-accent-glow)]'
+          : 'border-[var(--color-line)] bg-[var(--color-bg-elevated)]'
       }`}
     >
       {accent && (
@@ -130,20 +129,13 @@ function Plan({
 
 function Tick({ accent }: { accent: boolean }) {
   return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 18 18"
-      fill="none"
-      className="mt-0.5 shrink-0"
-    >
-      <path
-        d="M4 9.5l3.2 3 6.8-7"
-        stroke={accent ? 'var(--color-accent)' : 'var(--color-fg-muted)'}
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <Check
+      size={18}
+      weight="bold"
+      aria-hidden
+      className={`mt-0.5 shrink-0 ${
+        accent ? 'text-[var(--color-accent)]' : 'text-[var(--color-fg-muted)]'
+      }`}
+    />
   );
 }

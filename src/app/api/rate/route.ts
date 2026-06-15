@@ -6,6 +6,7 @@ import { rateSchema } from '@/lib/rate-validation';
 import { songKey } from '@/lib/song-key';
 import { getListenerFingerprint } from '@/lib/listener-id';
 import { consumeToken } from '@/lib/rate-limit';
+import { logger } from '@/lib/logger';
 
 export const runtime = 'nodejs';
 
@@ -44,8 +45,16 @@ export async function GET(req: Request) {
     );
   }
   const userId = getListenerFingerprint(req);
-  const tally = await tallyFor(songKey(artist, title), userId);
-  return NextResponse.json({ ok: true, ...tally });
+  try {
+    const tally = await tallyFor(songKey(artist, title), userId);
+    return NextResponse.json({ ok: true, ...tally });
+  } catch (err) {
+    logger.error('rate.GET tally failed', { err });
+    return NextResponse.json(
+      { ok: false, error: 'Something went wrong.' },
+      { status: 500 },
+    );
+  }
 }
 
 export async function POST(req: Request) {
@@ -98,13 +107,22 @@ export async function POST(req: Request) {
         { status: 409 },
       );
     }
-  } catch {
+  } catch (err) {
+    logger.error('rate.POST insert failed', { err, songKey: key });
     return NextResponse.json(
       { ok: false, error: 'Something went wrong.' },
       { status: 500 },
     );
   }
 
-  const tally = await tallyFor(key, userId);
-  return NextResponse.json({ ok: true, ...tally });
+  try {
+    const tally = await tallyFor(key, userId);
+    return NextResponse.json({ ok: true, ...tally });
+  } catch (err) {
+    logger.error('rate.POST tally failed', { err, songKey: key });
+    return NextResponse.json(
+      { ok: false, error: 'Something went wrong.' },
+      { status: 500 },
+    );
+  }
 }

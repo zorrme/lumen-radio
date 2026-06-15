@@ -1,3 +1,6 @@
+# Non-interactive install (belt-and-suspenders with CI=true in the Dockerfile):
+# must be a top-level setting, not nested under another key.
+confirmModulesPurge: false
 allowBuilds:
   better-sqlite3: true
   esbuild: true

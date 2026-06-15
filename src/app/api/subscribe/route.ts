@@ -4,6 +4,7 @@ import { db } from '@/db/client';
 import { subscribers } from '@/db/schema';
 import { subscribeSchema } from '@/lib/validation';
 import { consumeToken } from '@/lib/rate-limit';
+import { logger } from '@/lib/logger';
 
 export const runtime = 'nodejs';
 
@@ -40,7 +41,8 @@ export async function POST(req: Request) {
       .insert(subscribers)
       .values({ email: parsed.data.email })
       .onConflictDoNothing({ target: subscribers.email });
-  } catch {
+  } catch (err) {
+    logger.error('subscribe.POST insert failed', { err });
     return NextResponse.json(
       { ok: false, error: 'Something went wrong. Please try again.' },
       { status: 500 },
@@ -51,8 +53,13 @@ export async function POST(req: Request) {
 }
 
 export async function GET() {
-  const [row] = await db
-    .select({ c: sql<number>`count(*)::int` })
-    .from(subscribers);
-  return NextResponse.json({ count: row?.c ?? 0 });
+  try {
+    const [row] = await db
+      .select({ c: sql<number>`count(*)::int` })
+      .from(subscribers);
+    return NextResponse.json({ count: row?.c ?? 0 });
+  } catch (err) {
+    logger.error('subscribe.GET count failed', { err });
+    return NextResponse.json({ count: 0 }, { status: 500 });
+  }
 }

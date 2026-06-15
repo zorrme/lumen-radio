@@ -6,6 +6,9 @@ ARG NODE_VERSION=24-alpine
 FROM node:${NODE_VERSION} AS base
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
+# Mark this as a CI/non-interactive environment so pnpm never prompts
+# (e.g. the confirmModulesPurge confirmation, which hangs a Docker build).
+ENV CI=true
 # corepack reads the "packageManager" field in package.json to pin pnpm.
 RUN corepack enable
 

@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 const quotes = [
   {
     body: 'I haven’t turned on my regular service in two months. The cymbals just... breathe. I keep noticing details on records I’ve known for twenty years.',
@@ -22,10 +24,7 @@ export function Testimonials() {
       <div className="mx-auto max-w-[1320px] px-6 sm:px-10 lg:px-16">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <div className="text-[11px] uppercase tracking-[0.22em] text-[var(--color-accent-dim)]">
-              In the field
-            </div>
-            <h2 className="mt-4 font-display text-[40px] leading-[1.02] tracking-tight sm:text-5xl text-balance">
+            <h2 className="font-display text-[40px] leading-[1.02] tracking-tight sm:text-5xl text-balance">
               People who hear for a{' '}
               <em className="not-italic text-[var(--color-accent)]">living</em>.
             </h2>
@@ -44,9 +43,20 @@ export function Testimonials() {
                     {q.body}
                     <span className="text-[var(--color-accent)]">&rdquo;</span>
                   </blockquote>
-                  <figcaption className="mt-6 text-[13px]">
-                    <div className="text-[var(--color-fg)]">{q.name}</div>
-                    <div className="text-[var(--color-fg-muted)]">{q.role}</div>
+                  <figcaption className="mt-6 flex items-center gap-3 text-[13px]">
+                    {/* PLACEHOLDER reviewer photo (pravatar, seeded by name).
+                        Replace with real, consented headshots before launch. */}
+                    <Image
+                      src={`https://i.pravatar.cc/96?u=${encodeURIComponent(q.name)}`}
+                      alt={q.name}
+                      width={40}
+                      height={40}
+                      className="h-10 w-10 shrink-0 rounded-full object-cover"
+                    />
+                    <div>
+                      <div className="text-[var(--color-fg)]">{q.name}</div>
+                      <div className="text-[var(--color-fg-muted)]">{q.role}</div>
+                    </div>
                   </figcaption>
                 </figure>
               ))}

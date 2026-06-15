@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { Pause, Play } from '@phosphor-icons/react';
 import { WaveformCanvas } from './WaveformCanvas';
 
 type Props = {
@@ -136,14 +137,9 @@ export function LosslessPlayer({
             className="group relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)] text-[var(--color-bg)] hover:scale-105 active:scale-95"
           >
             {isPlaying ? (
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
-                <rect x="3" y="2" width="4" height="14" rx="1" />
-                <rect x="11" y="2" width="4" height="14" rx="1" />
-              </svg>
+              <Pause size={18} weight="fill" />
             ) : (
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-                <path d="M5 2.5v15l13-7.5L5 2.5z" />
-              </svg>
+              <Play size={20} weight="fill" className="translate-x-[1px]" />
             )}
           </button>
         </div>

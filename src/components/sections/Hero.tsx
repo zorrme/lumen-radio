@@ -28,9 +28,9 @@ export function Hero() {
             className="reveal-eager mt-7 max-w-xl text-pretty text-[17px] leading-relaxed text-[var(--color-fg-muted)] sm:text-[18px]"
             style={{ animationDelay: '0.25s' }}
           >
-            Lumen streams human-curated stations in 24-bit FLAC. No compression
-            artifacts, no algorithmic filler, no ads — just bit-perfect sound
-            sent directly from the master tape to your living room.
+            Human-curated stations in 24-bit FLAC. No compression, no
+            algorithmic filler, no ads. Bit-perfect from the master tape to
+            your room.
           </p>
 
           <div
@@ -39,17 +39,6 @@ export function Hero() {
             style={{ animationDelay: '0.35s' }}
           >
             <WaitlistForm />
-          </div>
-
-          <div
-            className="reveal-eager mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] uppercase tracking-[0.18em] text-[var(--color-fg-dim)]"
-            style={{ animationDelay: '0.45s' }}
-          >
-            <span>24-bit / 96kHz</span>
-            <span className="h-1 w-1 rounded-full bg-current opacity-40" />
-            <span>FLAC · ALAC · DSD</span>
-            <span className="h-1 w-1 rounded-full bg-current opacity-40" />
-            <span>No ads, ever</span>
           </div>
         </div>
 

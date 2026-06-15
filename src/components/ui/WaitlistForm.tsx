@@ -9,7 +9,7 @@ type Status = 'idle' | 'submitting' | 'success' | 'error';
 export function WaitlistForm({
   variant = 'hero',
   placeholder = 'you@studio.com',
-  cta = 'Request access',
+  cta = 'Request invite',
 }: {
   variant?: Variant;
   placeholder?: string;

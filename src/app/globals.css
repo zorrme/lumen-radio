@@ -1,23 +1,71 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #0b0b0c;
-  --color-bg-elevated: #111113;
-  --color-bg-soft: #16161a;
-  --color-line: rgba(255, 255, 255, 0.08);
-  --color-line-strong: rgba(255, 255, 255, 0.16);
-  --color-fg: #f5f1e8;
-  --color-fg-muted: #a09a8e;
-  --color-fg-dim: #6b6760;
-  --color-accent: #e8c28a;
-  --color-accent-dim: #b8946a;
-  --color-accent-glow: rgba(232, 194, 138, 0.18);
+  /* Light, airy Airbnb-inspired palette: white/soft-gray surfaces, a soft coral
+     accent, separation by gentle shadow + hairline rather than heavy borders.
+     Neutral (cool) grays avoid the warm-beige cliché. */
+  --color-bg: #ffffff;
+  --color-bg-elevated: #ffffff;   /* cards: white, lifted by shadow + hairline */
+  --color-bg-soft: #f7f7f7;       /* alternating section bands */
+  --color-line: rgba(0, 0, 0, 0.09);
+  --color-line-strong: rgba(0, 0, 0, 0.16);
+  --color-fg: #222222;            /* near-black text */
+  --color-fg-muted: #5b5b5b;      /* secondary text (WCAG AA on white) */
+  --color-fg-dim: #767676;        /* labels / metadata (AA on white) */
+  --color-accent: #e8675d;        /* soft coral (desaturated Rausch) */
+  --color-accent-dim: #b8463c;    /* deeper coral for small accent text on white */
+  --color-accent-glow: rgba(232, 103, 93, 0.10);
+
+  /* Soft corner scale (one documented system):
+     surfaces/cards = --radius-lg, interactive pills stay fully rounded. */
+  --radius-sm: 0.75rem;  /* 12px - inputs, small tiles */
+  --radius-lg: 1.375rem; /* 22px - cards, panels */
+
+  /* Soft, diffuse Airbnb-style shadow on light surfaces. */
+  --shadow-soft:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 8px 28px -10px rgba(0, 0, 0, 0.14);
 
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
 
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Dark mode: same coral brand accent, neutral dark surfaces, deeper shadow.
+   Every component reads var(--color-*), so overriding the tokens here flips
+   the whole page. Accent stays recognisable across modes (skill 8.B). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #161514;
+    --color-bg-elevated: #201e1c;
+    --color-bg-soft: #262320;
+    --color-line: rgba(255, 255, 255, 0.10);
+    --color-line-strong: rgba(255, 255, 255, 0.18);
+    --color-fg: #f0ece4;
+    --color-fg-muted: #b0a99e;
+    --color-fg-dim: #8a8378;
+    --color-accent: #ec7167;       /* coral, brightened for dark */
+    --color-accent-dim: #f0958c;   /* lighter coral so accent text reads on dark */
+    --color-accent-glow: rgba(236, 113, 103, 0.16);
+    --shadow-soft:
+      0 1px 2px rgba(0, 0, 0, 0.30),
+      0 14px 34px -12px rgba(0, 0, 0, 0.60);
+  }
+}
+
+/* Soft elevated surface: rounded, gentle border, warm soft shadow.
+   Use on cards/panels so the radius + shadow stay consistent everywhere. */
+.soft-card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line);
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-soft);
+}
+
+.soft-shadow {
+  box-shadow: var(--shadow-soft);
 }
 
 * {
@@ -28,6 +76,8 @@ html,
 body {
   background: var(--color-bg);
   color: var(--color-fg);
+  /* Let form controls, scrollbars, etc. follow the active scheme. */
+  color-scheme: light dark;
 }
 
 body {
@@ -43,8 +93,7 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-display), Georgia, serif;
-  font-feature-settings: "ss01", "ss02";
+  font-family: var(--font-display), "Helvetica Neue", system-ui, sans-serif;
   letter-spacing: -0.02em;
 }
 

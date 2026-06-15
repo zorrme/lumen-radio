@@ -11,6 +11,14 @@ const nextConfig: NextConfig = {
     // is small (~10 KiB); revisit if the CSS grows much larger.
     inlineCss: true,
   },
+  images: {
+    // PLACEHOLDER photography via picsum (deterministic per seed). Swap for the
+    // real station art / reviewer photos before launch, then update this host.
+    remotePatterns: [
+      { protocol: "https", hostname: "picsum.photos" },
+      { protocol: "https", hostname: "i.pravatar.cc" },
+    ],
+  },
 };
 
 export default nextConfig;

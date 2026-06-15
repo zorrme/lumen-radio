@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { Pause, Play } from '@phosphor-icons/react';
 
 type Mode = 'lossless' | 'lossy';
 
@@ -89,7 +90,7 @@ export function HowItSounds() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-bg-elevated)]/60 p-6 sm:p-8">
+            <div className="soft-card p-6 sm:p-8">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <button
@@ -98,19 +99,17 @@ export function HowItSounds() {
                     className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-fg)] text-[var(--color-bg)] hover:scale-105 active:scale-95"
                   >
                     {isPlaying ? (
-                      <svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor">
-                        <rect x="3" y="2" width="4" height="14" rx="1" />
-                        <rect x="11" y="2" width="4" height="14" rx="1" />
-                      </svg>
+                      <Pause size={16} weight="fill" />
                     ) : (
-                      <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor">
-                        <path d="M5 2.5v15l13-7.5L5 2.5z" />
-                      </svg>
+                      <Play size={18} weight="fill" className="translate-x-[1px]" />
                     )}
                   </button>
                   <div>
                     <div className="text-[13px] font-medium tracking-wide text-[var(--color-fg)]">
-                      Glasshouse — Aria Lindqvist
+                      Glasshouse
+                    </div>
+                    <div className="text-[12px] text-[var(--color-fg-muted)]">
+                      Aria Lindqvist
                     </div>
                     <div className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-fg-dim)]">
                       Now playing · {mode === 'lossless' ? 'Lumen master' : 'Standard streaming'}
@@ -119,7 +118,7 @@ export function HowItSounds() {
                 </div>
               </div>
 
-              <div className="mt-7 grid grid-cols-2 gap-3 rounded-full border border-[var(--color-line)] bg-[var(--color-bg)] p-1">
+              <div className="mt-7 grid grid-cols-2 gap-3 rounded-full border border-[var(--color-line)] bg-[var(--color-bg-soft)] p-1">
                 <Toggle
                   active={mode === 'lossless'}
                   onClick={() => switchTo('lossless')}

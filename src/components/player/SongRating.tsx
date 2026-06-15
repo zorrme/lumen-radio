@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { ThumbsDown, ThumbsUp } from '@phosphor-icons/react';
 
 type Tally = { up: number; down: number; myVote: 'up' | 'down' | null };
 
@@ -94,7 +95,7 @@ export function SongRating({
           <span className="text-red-400/90">{error}</span>
         ) : voted ? (
           <span className="text-[var(--color-accent-dim)]">
-            Thanks — your rating is locked in
+            Thanks, your rating is locked in
           </span>
         ) : !loading ? (
           <span className="text-[var(--color-fg-dim)]">
@@ -139,39 +140,11 @@ function RateButton({
       {loading ? (
         <span className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />
       ) : variant === 'up' ? (
-        <ThumbUp />
+        <ThumbsUp size={16} weight="bold" />
       ) : (
-        <ThumbDown />
+        <ThumbsDown size={16} weight="bold" />
       )}
       <span className="font-medium">{count}</span>
     </button>
-  );
-}
-
-function ThumbUp() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden>
-      <path
-        d="M6.5 7.5 9 2.5c1.1 0 2 .9 2 2v2h3.4c.9 0 1.6.8 1.4 1.7l-1 5c-.2.9-.9 1.5-1.8 1.5H6.5m0-7.2V14.7M6.5 7.5H4a1.5 1.5 0 0 0-1.5 1.5v4.2A1.5 1.5 0 0 0 4 14.7h2.5"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ThumbDown() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden>
-      <path
-        d="M11.5 10.5 9 15.5c-1.1 0-2-.9-2-2v-2H3.6c-.9 0-1.6-.8-1.4-1.7l1-5c.2-.9.9-1.5 1.8-1.5h6.5m0 7.2V3.3M11.5 10.5H14a1.5 1.5 0 0 0 1.5-1.5V4.8A1.5 1.5 0 0 0 14 3.3h-2.5"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }

@@ -1,26 +1,28 @@
 import type { Metadata } from 'next';
-import { Inter, Fraunces } from 'next/font/google';
+import { Geist, Bricolage_Grotesque } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({
+// Body sans. Geist replaces Inter (Inter is the LLM-default sans).
+const geist = Geist({
   variable: '--font-sans',
   subsets: ['latin'],
   display: 'swap',
 });
 
-const fraunces = Fraunces({
+// Display grotesk. Replaces Fraunces (a banned default display serif); a warm
+// premium grotesk keeps the editorial character without the serif cliché.
+const bricolage = Bricolage_Grotesque({
   variable: '--font-display',
   subsets: ['latin'],
-  axes: ['opsz', 'SOFT'],
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'Lumen — Radio in studio quality',
+  title: 'Lumen · Radio in studio quality',
   description:
     'Lossless, 24-bit radio. Human-curated stations streamed bit-perfect to every device you own.',
   openGraph: {
-    title: 'Lumen — Radio in studio quality',
+    title: 'Lumen · Radio in studio quality',
     description: 'Lossless, 24-bit radio. Human-curated, bit-perfect.',
     type: 'website',
   },
@@ -32,7 +34,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${geist.variable} ${bricolage.variable} h-full antialiased`}
     >
       <body className="min-h-full">{children}</body>
     </html>

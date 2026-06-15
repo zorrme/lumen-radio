@@ -137,7 +137,7 @@ function NowPlaying({
             cacheKey={changedAt}
             seed={`${meta.artist}-${meta.title}`}
             isNew={!!meta.is_new}
-            alt={`${meta.title} — ${meta.artist}`}
+            alt={`${meta.title} by ${meta.artist}`}
           />
           <div className="min-w-0 flex-1 pt-1">
             <div
@@ -287,7 +287,7 @@ function AlbumArt({
           }`}
         />
       )}
-      <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5" />
+      <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-[var(--color-line)]" />
       {isNew && (
         <div className="absolute left-1.5 top-1.5 rounded-sm bg-[var(--color-accent)] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[var(--color-bg)]">
           New

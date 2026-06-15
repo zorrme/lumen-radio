@@ -18,8 +18,8 @@ export function Footer() {
               <span className="font-display text-xl tracking-tight">Lumen</span>
             </div>
             <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-[var(--color-fg-muted)]">
-              Lossless, human-curated radio. Reykjavík · Stockholm · everywhere
-              you listen.
+              Lossless, human-curated radio from Reykjavík and Stockholm,
+              everywhere you listen.
             </p>
           </div>
 
